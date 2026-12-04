@@ -150,6 +150,7 @@ function buildCategoryControls() {
   const topBar = document.getElementById("headerCategories");
   const side = document.getElementById("sidebarCategories");
   const drawer = document.getElementById("drawerCategories");
+  const modalGrid = document.getElementById("categoriesModalGrid");
 
   const countOf = c =>
     c === "todo"
@@ -161,7 +162,7 @@ function buildCategoryControls() {
     ...state.categories.map(c => ({ value: c, label: c })),
   ];
 
-  // Top nav: Todos + primeras 5 categorías + Más categorías (scroll)
+  // Top nav: Todos + primeras 5 categorías + Más categorías (abre modal completo)
   if (topBar) {
     const visibleTop = all.slice(0, 6);
     topBar.innerHTML =
@@ -172,7 +173,7 @@ function buildCategoryControls() {
         )
         .join("") +
       (all.length > 6
-        ? `<button type="button" class="nav-cat-btn nav-more-btn" id="navMoreCatsBtn">Más categorías <img src="./assets/icons/chevron-down.svg" alt="" width="16" height="16"></button>`
+        ? `<button type="button" class="nav-cat-btn nav-more-btn" id="navMoreCatsBtn" data-open-modal="categoriesModal">Más categorías <img src="./assets/icons/chevron-down.svg" alt="" width="16" height="16" style="pointer-events:none"></button>`
         : "");
   }
 
@@ -189,6 +190,18 @@ function buildCategoryControls() {
 
   if (side) side.innerHTML = sidebarHtml;
   if (drawer) drawer.innerHTML = sidebarHtml;
+
+  if (modalGrid) {
+    modalGrid.innerHTML = all
+      .map(c => {
+        const count = countOf(c.value);
+        return `<button type="button" class="cat-modal-btn ${c.value === state.currentCategory ? "active" : ""}" data-cat="${esc(c.value)}">
+          <span>${esc(c.label)}</span>
+          <span class="cat-modal-count">${count}</span>
+        </button>`;
+      })
+      .join("");
+  }
 }
 
 function updateHeroFeatured() {
@@ -525,11 +538,17 @@ export function initCatalog() {
 
   document.getElementById("headerCategories")?.addEventListener("click", e => {
     if (e.target.closest("#navMoreCatsBtn")) {
-      openModal("mobileDrawer");
-      return;
+      return; // manejado por data-open-modal="categoriesModal" en app.js
     }
     const btn = e.target.closest("[data-cat]");
     if (btn) setCategory(btn.dataset.cat, { scrollToCatalog: true });
+  });
+
+  document.getElementById("categoriesModalGrid")?.addEventListener("click", e => {
+    const btn = e.target.closest("[data-cat]");
+    if (!btn) return;
+    closeModal("categoriesModal");
+    setCategory(btn.dataset.cat, { scrollToCatalog: true });
   });
 
   document.getElementById("sidebarCategories")?.addEventListener("click", e => {

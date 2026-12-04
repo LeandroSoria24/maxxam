@@ -43,7 +43,7 @@
     <div class="container">
       <div class="header-main">
         <button type="button" class="header-menu-btn" data-open-modal="mobileDrawer" aria-label="Abrir menú de categorías">
-          ☰
+          <span>☰</span><span>Menú</span>
         </button>
 
         <a class="brand" href="#top" aria-label="Inicio Dumps Catamarca">
@@ -343,11 +343,11 @@
 
             <div class="installment-box">
               <div class="installment-row">
-                <span style="color:var(--accent);font-weight:600">GO Cuotas / Tarjeta</span>
+                <span class="sem-badge-info">GO Cuotas / Tarjeta</span>
                 <strong id="detailCuota3"></strong>
               </div>
               <div class="installment-row">
-                <span style="color:#ea580c;font-weight:600">Tarjeta Naranja</span>
+                <span class="sem-badge-warn">Tarjeta Naranja</span>
                 <strong id="detailCuotaLarga"></strong>
               </div>
             </div>
@@ -397,11 +397,11 @@
           </div>
           <div class="installment-box" style="margin-bottom:0">
             <div class="installment-row">
-              <span style="color:var(--accent);font-weight:600">Tarjeta / GO Cuotas</span>
+              <span class="sem-badge-info">Tarjeta / GO Cuotas</span>
               <strong id="cartGoText">3 de $0 (Total $0)</strong>
             </div>
             <div class="installment-row">
-              <span style="color:#ea580c;font-weight:600">Naranja</span>
+              <span class="sem-badge-warn">Tarjeta Naranja</span>
               <strong id="cartNaranjaText">6 de $0 (Total $0)</strong>
             </div>
           </div>
@@ -432,6 +432,19 @@
       <div class="modal-foot">
         <a class="btn-primary" style="flex:1;justify-content:center" id="btnDirections" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
         <a class="btn-outline" style="flex:1" id="btnOpenMaps" target="_blank" rel="noopener noreferrer">Abrir en Maps</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL TODAS LAS CATEGORÍAS ================= -->
+  <div class="app-modal" id="categoriesModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="categoriesModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 class="modal-title" id="categoriesModalTitle">Todas las categorías</h3>
+        <button type="button" class="modal-close" data-close-modal="categoriesModal" aria-label="Cerrar categorías">Cerrar ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="categories-modal-grid" id="categoriesModalGrid"></div>
       </div>
     </div>
   </div>
